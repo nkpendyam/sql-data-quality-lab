@@ -1,0 +1,11 @@
+event_id,order_id,event_date,customer_id,event_type,amount_cents
+E01,O100,2026-01-01,C01,sale,1000
+E02,O101,2026-01-01,,sale,2500
+E03,O100,2026-01-01,C01,refund,-300
+E04,O102,2026-01-01,C02,sale,700
+E04,O102,2026-01-01,C02,sale,700
+E05,O103,2026-01-02,C02,sale,1200
+E06,O104,2026-01-02,C03,sale,not-a-number
+E07,O103,2026-01-02,C02,refund,700
+E08,O105,2026-01-02,C03,sale,1800
+E09,O100,2026-01-02,C01,refund,-200
