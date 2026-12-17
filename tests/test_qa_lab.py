@@ -56,6 +56,13 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT DISTINCT typeof(amount_cents) FROM posted").fetchall(),
                          [("integer",)])
 
+    def test_source_events_roll_up_to_expected_persisted_orders(self):
+        sql = (DEFAULT_INPUT.parent.parent / "sql" / "order_reconciliation.sql").read_text(encoding="utf-8")
+        actual = self.db.execute(sql).fetchall()
+        self.assertEqual(actual, [("O100", 3, 500), ("O101", 1, 2500), ("O102", 1, 700),
+                                  ("O103", 1, 1200), ("O105", 1, 1800)])
+        self.assertEqual(sum(cents for _, _, cents in actual), 6700)
+
     def test_cli_reports_nonzero_exit_when_input_total_drifts_by_one_cent(self):
         # Intentionally regress a copy only; the checked-in source never changes.
         with tempfile.TemporaryDirectory() as temp:

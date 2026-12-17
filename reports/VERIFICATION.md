@@ -22,11 +22,20 @@ test_expected_daily_subtotals (test_qa_lab.ReconciliationTests.test_expected_dai
 test_one_accepted_row_per_event_id_not_per_order_id (test_qa_lab.ReconciliationTests.test_one_accepted_row_per_event_id_not_per_order_id) ... ok
 test_refunds_reduce_net_and_anonymous_sale_still_counts (test_qa_lab.ReconciliationTests.test_refunds_reduce_net_and_anonymous_sale_still_counts) ... ok
 test_rejects_have_expected_source_lines_and_reasons (test_qa_lab.ReconciliationTests.test_rejects_have_expected_source_lines_and_reasons) ... ok
+test_source_events_roll_up_to_expected_persisted_orders (test_qa_lab.ReconciliationTests.test_source_events_roll_up_to_expected_persisted_orders) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.069s
+Ran 9 tests in 0.064s
 
 OK
+~~~
+
+## Source-to-order query
+
+Output tuples are order ID, posted event count, net cents.
+
+~~~text
+[('O100', 3, 500), ('O101', 1, 2500), ('O102', 1, 700), ('O103', 1, 1200), ('O105', 1, 1800)]
 ~~~
 
 The drift test deliberately expects the CLI to return 1 on a temporary one-cent mutation; the committed fixture still passes.

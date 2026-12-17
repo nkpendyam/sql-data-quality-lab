@@ -45,7 +45,7 @@ The CLI returns 0 when results match the fixture baseline and 1 when they differ
 | DQ-07 | Is currency stored as a float? | SQLite stores every accepted amount as an integer. |
 | DQ-08 | Can the quality gate detect drift? | A temporary one-cent change is rejected with exit code 1 and the observed wrong net is printed. |
 
-See [verification evidence](reports/VERIFICATION.md) for an actual local run. CI uses the same two commands on GitHub Actions.
+See [verification evidence](reports/VERIFICATION.md) for an actual local run and the [release gate checklist](reports/RELEASE_GATE.md) for the source-to-order expected versus actual evidence. CI uses the same two commands on GitHub Actions.
 
 ## Interview drill
 
